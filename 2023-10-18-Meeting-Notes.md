@@ -2,9 +2,11 @@
 
 Reminders:
 WICG member: https://www.w3.org/community/wicg/
+
 W3C Code of Ethics and Professional Conduct: https://www.w3.org/Consortium/cepc/
 
 Organizer: Tim Cappalli
+
 Scribe: Heather Flanagan
 
 ## Agenda
