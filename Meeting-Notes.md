@@ -7,3 +7,4 @@
 ## November 2023
 
 - [[2023-11-01 Meeting Notes]]
+- [[2023-11-06 Meeting Notes]]
