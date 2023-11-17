@@ -28,29 +28,33 @@ Meeting thread on Slack: https://w3ccommunity.slack.com/archives/C05UG0EJUDB/p16
 
 ## Attendees
 
-Rick Byers, Google Chrome
-Sam Goto, Google Chrome
-Kristina Yasuda, Microsoft
-Mike Jones, Independent
-Lee Campbell, Google Android
-Helen, Google / Android
-Tobias Looker, Mattr
-Marcos Caceres, Apple/Safari
-David Z, Google Android
-Tim Cappalli, Microsoft
-Heather Flanagan (Spherical Cow Consulting)
-Gareth Oliver, Google
-Nick Doty, CDT
-David Zeuthen, Google
+* Rick Byers, Google Chrome
+* Sam Goto, Google Chrome
+* Kristina Yasuda, Microsoft
+* Mike Jones, Independent
+* Lee Campbell, Google Android
+* Helen, Google / Android
+* Tobias Looker, Mattr
+* Marcos Caceres, Apple/Safari
+* David Z, Google Android
+* Tim Cappalli, Microsoft
+* Heather Flanagan (Spherical Cow Consulting)
+* Gareth Oliver, Google
+* Nick Doty, CDT
+* David Zeuthen, Google
 
 ## Notes
 
 ### Prototyping
 
-Tobias: on Samsung, it works sometimes, is there something specific about Samsung, where there is a known issue 
-Helen: I’ve seen this once, but I think it started working again … 
-Tobias: 
+Tobias: on Samsung, it works sometimes, is there something specific about Samsung, where there is a known issue
+
+Helen: I’ve seen this once, but I think it started working again
+
+Tobias:
+
 Tim: does it require Android 14?
+
 Helen/Lee: nope
 
 ### Google presentation to OWF (slides)
