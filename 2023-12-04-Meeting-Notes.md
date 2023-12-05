@@ -71,7 +71,7 @@ Rick: Apologies for the confusing, also sending a PR to update the README
 
 Sam: Pushed to a future call, not ready to demo, but the code has landed in canary if folks to try it.
 
-Identity Credential CG Naming
+### Identity Credential CG Naming
 
 Tim: WG for FedCM isn’t necessarily right now bound to this work, but the overall intuition is that FedCM would at some point be serving as a baseline. There was feedback in slack on FedID CG that it is a bit confusing
 
