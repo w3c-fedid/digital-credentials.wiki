@@ -19,11 +19,11 @@ This HOWTO will guide you through to with with the prototype of the API in Chrom
 
 You should now be able to test the Identity Credential with our sample apps to verify your setup:
 
-1. Install the sample wallet app [here](https://drive.google.com/file/d/1RbAN9rCW2IIT9GJZEEWKXyVx6MdvYB4e/view?usp=sharing&resourcekey=0-0lOFZmYYi9RL_EdUAMFtJQ). It will appear in the launcher as `IC Purse`
+1. Install the sample wallet app [here](https://drive.google.com/file/d/1RLepxtq9LpudEbOWzD_kWVObg_YvGLq_/view?usp=drive_link&resourcekey=0-i3kcy5QgC3HgVAnnlVSMUA). It will appear in the launcher as `IC Purse`
 ```
 adb install -t <path-to-apk>
 ```
-2. Install the sample reader app [here](https://drive.google.com/file/d/1_XiZITb9df72Fq92bk4fSpOvQGeXCsRt/view?usp=sharing&resourcekey=0-JaA46oECn9MApWw1WQSaEQ). It will appear in the launcher as `App Verifier`
+2. Install the sample reader app [here](https://drive.google.com/file/d/12gJsy5tynYPQozIWKGKQGBlisloPxvbC/view?usp=drive_link&resourcekey=0-7Y-BODBXe1LXZg49U3h9aA). It will appear in the launcher as `App Verifier`
 ```
 adb install -t <path-to-apk>
 ```
@@ -81,7 +81,7 @@ You can also build a native app verifier by calling the following API:
 ## Building the sample wallet app
 
 You can build our samples as a starting point and have a play.
-1. Setup a local maven repo. Download the local maven repo from [here](https://drive.google.com/file/d/1uimTNSg-vpi7KYryVlTGtt64MKSVUJPv/view?usp=sharing&resourcekey=0-d4VP5Z1kQe1SJ1kBiwo2uQ)
+1. Setup a local maven repo. Download the local maven repo from [here](https://drive.google.com/file/d/1NFe5hLqijJlQ1FdDDcknFuPDm1pdoDiy/view?usp=drive_link&resourcekey=0-2IHDv4dq8t6EW5LiDYmqDw)
 ```
 # cd ~/.m2/repository
 # unzip idsdk.zip
