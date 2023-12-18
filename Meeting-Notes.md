@@ -15,3 +15,4 @@
 
 - [[2023-12-04 Meeting Notes]]
 - [[2023-12-13 Meeting Notes]]
+- [[2023-12-18 Meeting Notes]]
