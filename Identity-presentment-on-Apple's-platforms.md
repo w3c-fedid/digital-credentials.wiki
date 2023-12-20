@@ -1,4 +1,4 @@
-This page provides general information and links for identity presentment via Apple's platforms.
+This page provides general information and links for identity presentment via Apple's platforms. 
 
 ## Integration with Apple Wallet
 
