@@ -21,15 +21,15 @@ Scribe: Lee Campbell
 
 ## Attendees
 
-Benjamin VanderSloot (Mozilla)
-Lee Campbell (Google/Android)
-Rick Byers (Google Chrome)
-Kyle Den Hartog (Brave)
-Orie Steele (Transmute)
-Mike Jones (independent)
-David Waite (Ping Identity)
-Marcos Caceres (Apple)
-Joseph Heenan (Authlete)
+- Benjamin VanderSloot (Mozilla)
+- Lee Campbell (Google/Android)
+- Rick Byers (Google Chrome)
+- Kyle Den Hartog (Brave)
+- Orie Steele (Transmute)
+- Mike Jones (independent)
+- David Waite (Ping Identity)
+- Marcos Caceres (Apple)
+- Joseph Heenan (Authlete)
 
 
 ## Notes
