@@ -123,27 +123,29 @@ The incoming request parameters are provided to your wallet app as a JSON string
 Chrome and our test apps provide the JSON in the following form. This is just a simple request format to demonstrate the API, this will likely evolve in the W3C working group. This is the RedBox in David’s ISO presentation.
 
 ```json
-providers: [{
-  protocol: "basic",
-  request: `{
-    selector: {
-      format: ["mdoc"],
-      retention: {days: 90},
-      doctype: "org.iso.18013.5.1.mDL",
-      fields: [
-        "org.iso.18013.5.1.document_number",
-        "org.iso.18013.5.1.portrait",
-        "org.iso.18013.5.1.driving_privileges",
-        "org.iso.18013.5.1.aamva.organ_donor",
-      ],
-    },
-    params: {
-      nonce: "gf69kepV+m5tGxUIsFtLi6pwg=",
-      // TODO: maybe move this out of request and into publicKey?
-      readerPublicKey: "ftl+VEHPB17r2 ... Nioc9QZ7X/6w...",
+{
+  "providers": [{
+    "protocol": "basic",
+    "request": `{
+      selector: {
+        format: ["mdoc"],
+        retention: {days: 90},
+        doctype: "org.iso.18013.5.1.mDL",
+        fields: [
+          "org.iso.18013.5.1.document_number",
+          "org.iso.18013.5.1.portrait",
+          "org.iso.18013.5.1.driving_privileges",
+          "org.iso.18013.5.1.aamva.organ_donor",
+        ],
+      },
+      params: {
+        nonce: "gf69kepV+m5tGxUIsFtLi6pwg=",
+        // TODO: maybe move this out of request and into publicKey?
+        readerPublicKey: "ftl+VEHPB17r2 ... Nioc9QZ7X/6w...",
+      }
     }
-  }
-}`]
+  }`]
+}
 ```
 
 The provider API allows you to define the matching logic used by your wallet to decide which documents/credentials to show in Credential Selection UI for a given json request.
