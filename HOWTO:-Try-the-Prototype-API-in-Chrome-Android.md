@@ -64,11 +64,9 @@ const {response} = await navigator.credentials.requestIdentity({
             "org.iso.18013.5.1.aamva.organ_donor",
           ],
         },
-        params: {
-          nonce: "gf69kepV+m5tGxUIsFtLi6pwg=",
-          // TODO: maybe move this out of request and into publicKey?
-          readerPublicKey: "ftl+VEHPB17r2 ... Nioc9QZ7X/6w...",
-        }
+        nonce: "gf69kepV+m5tGxUIsFtLi6pwg=",
+        // TODO: maybe move this out of request and into publicKey?
+        readerPublicKey: "ftl+VEHPB17r2 ... Nioc9QZ7X/6w...",
       }
     })],
 });
