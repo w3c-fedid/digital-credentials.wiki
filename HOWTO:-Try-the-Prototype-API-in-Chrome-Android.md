@@ -126,25 +126,8 @@ Chrome and our test apps provide the JSON in the following form. This is just a 
 {
   "providers": [{
     "protocol": "basic",
-    "request": `{
-      selector: {
-        format: ["mdoc"],
-        retention: {days: 90},
-        doctype: "org.iso.18013.5.1.mDL",
-        fields: [
-          "org.iso.18013.5.1.document_number",
-          "org.iso.18013.5.1.portrait",
-          "org.iso.18013.5.1.driving_privileges",
-          "org.iso.18013.5.1.aamva.organ_donor",
-        ],
-      },
-      params: {
-        nonce: "gf69kepV+m5tGxUIsFtLi6pwg=",
-        // TODO: maybe move this out of request and into publicKey?
-        readerPublicKey: "ftl+VEHPB17r2 ... Nioc9QZ7X/6w...",
-      }
-    }
-  }`]
+    "request": "{\"selector\":{\"format\":[\"mdoc\"],\"retention\":{\"days\":90},\"doctype\":\"org.iso.18013.5.1.mDL\",\"fields\":[\"org.iso.18013.5.1.document_number\",\"org.iso.18013.5.1.portrait\",\"org.iso.18013.5.1.driving_privileges\",\"org.iso.18013.5.1.aamva.organ_donor\"]},\"params\":{\"nonce\":\"gf69kepV+m5tGxUIsFtLi6pwg=\",\"readerPublicKey\":\"ftl+VEHPB17r2 ... Nioc9QZ7X/6w...\"}}"
+  }]
 }
 ```
 
