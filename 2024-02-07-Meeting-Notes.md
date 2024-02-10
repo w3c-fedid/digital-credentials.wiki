@@ -37,6 +37,12 @@ Scribe: Heather Flanagan
 
 ## Notes
 
+### Administrivia
+
+(Tim) Many of the usual attendees are attending the FIDO meeting in Madrid and will miss this call. Moving more heated topics to next week.
+
+(Marcos) Renamed the repo to digital credentials in response to previous discussions. README is also now a pointer to more interesting stuff. Would like to have people review the README to make sure it is sensible and has what we need. 
+
 ### Intros
 
 none
