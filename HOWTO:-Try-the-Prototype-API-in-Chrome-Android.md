@@ -19,11 +19,11 @@ This HOWTO will guide you through to with with the prototype of the API in Chrom
 
 You should now be able to test the Identity Credential with our sample apps to verify your setup:
 
-1. Install the sample wallet app [here](https://drive.google.com/file/d/1RLepxtq9LpudEbOWzD_kWVObg_YvGLq_/view?usp=drive_link&resourcekey=0-i3kcy5QgC3HgVAnnlVSMUA). It will appear in the launcher as `IC Purse`
+1. Install the sample wallet app [here](https://drive.google.com/file/d/1rJOv6DAiTclYH1VhtIRZ-m_DafQR5I3d/view?usp=drive_link). It will appear in the launcher as `IC Purse`
 ```
 adb install -t <path-to-apk>
 ```
-2. Install the sample reader app [here](https://drive.google.com/file/d/12gJsy5tynYPQozIWKGKQGBlisloPxvbC/view?usp=drive_link&resourcekey=0-7Y-BODBXe1LXZg49U3h9aA). It will appear in the launcher as `App Verifier`
+2. Install the sample reader app [here](https://drive.google.com/file/d/115pBseXYpFq8433mL7TptXj-oQvW3ocj/view?usp=drive_link). It will appear in the launcher as `App Verifier`
 ```
 adb install -t <path-to-apk>
 ```
