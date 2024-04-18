@@ -11,9 +11,11 @@ This HOWTO will guide you through to with with the prototype of the API in Chrom
     https://developers.google.com/android/guides/beta-program
     3. Once Google Play Services has updated, ensure the version is greater or equal to 23.40.xx. This can be found by going to do Settings->All apps->Google Play Services
 3. Enable the Identity Credential API in Chrome
-    1. Install the chrome canary build 
-    https://play.google.com/store/apps/details?id=com.chrome.canary&hl=en_US&gl=US
-    2. Open chrome and go to `chrome://flags`, search for `digital credentials` and enable that flag
+    1. Install the chrome dev build 
+    https://play.google.com/store/apps/details?id=com.chrome.dev&hl=en_US&gl=US
+    2. Open chrome and go to `chrome://flags`
+    3. Temporary ([bug](https://issues.chromium.org/u/1/issues/335686686)): Enable "Temporarily unexpire M125 flags" and hit "relaunch".
+    4. Search for `digital credentials` and enable that flag, and "relaunch".
 
 # Testing the setup
 
