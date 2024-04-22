@@ -6,10 +6,10 @@ This HOWTO will guide you through to with with the prototype of the API in Chrom
 
 # Test device setup
 
-1. Enable the Identity Credential API on Android
-    1. Enroll your Android device in the Google Play Services Beta program as per instructions here:     
-    https://developers.google.com/android/guides/beta-program
-    3. Once Google Play Services has updated, ensure the version is greater or equal to 23.40.xx. This can be found by going to do Settings->All apps->Google Play Services
+1. Ensure the Identity Credential API is enabled on Android
+    1. Ensure Google Play Services is at least version 23.40 or greater. This can be found by going to do Settings->All apps->Google Play Services
+    1. Note it is no longer necessary to enroll your Android device in the Google Play Services [Beta program](https://developers.google.com/android/guides/beta-program)
+
 3. Enable the Identity Credential API in Chrome
     1. Install the chrome dev build 
     https://play.google.com/store/apps/details?id=com.chrome.dev&hl=en_US&gl=US
