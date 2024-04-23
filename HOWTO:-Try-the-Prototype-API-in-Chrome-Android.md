@@ -10,7 +10,7 @@ This HOWTO will guide you through to with with the prototype of the API in Chrom
     1. Ensure Google Play Services is at least version 23.40 or greater. This can be found by going to do Settings->All apps->Google Play Services
     1. Note it is no longer necessary to enroll your Android device in the Google Play Services [Beta program](https://developers.google.com/android/guides/beta-program)
 
-3. Enable the Identity Credential API in Chrome
+2. Enable the Identity Credential API in Chrome
     1. Install the chrome dev build 
     https://play.google.com/store/apps/details?id=com.chrome.dev&hl=en_US&gl=US
     2. Open chrome and go to `chrome://flags`
@@ -21,11 +21,11 @@ This HOWTO will guide you through to with with the prototype of the API in Chrom
 
 You should now be able to test the Identity Credential with our sample apps to verify your setup:
 
-1. Install the sample wallet app [here](https://drive.google.com/file/d/1rJOv6DAiTclYH1VhtIRZ-m_DafQR5I3d/view?usp=drive_link). It will appear in the launcher as `IC Purse`
+1. Install the sample wallet app [here](https://drive.google.com/file/d/1rJOv6DAiTclYH1VhtIRZ-m_DafQR5I3d/view?usp=drive_link). It will appear in the launcher as `IC Purse`. This is the [Open Wallet Foundation reference wallet](https://github.com/openwallet-foundation-labs/identity-credential/tree/main/appholder) which can also be built directly from source if you prefer.
 ```
 adb install -t <path-to-apk>
 ```
-2. Install the sample reader app [here](https://drive.google.com/file/d/115pBseXYpFq8433mL7TptXj-oQvW3ocj/view?usp=drive_link). It will appear in the launcher as `App Verifier`
+2. Install the sample reader app [here](https://drive.google.com/file/d/115pBseXYpFq8433mL7TptXj-oQvW3ocj/view?usp=drive_link). It will appear in the launcher as `App Verifier`. This is the [Open Wallet Foundation reference verifier app](https://github.com/openwallet-foundation-labs/identity-credential/tree/main/appverifier).
 ```
 adb install -t <path-to-apk>
 ```
