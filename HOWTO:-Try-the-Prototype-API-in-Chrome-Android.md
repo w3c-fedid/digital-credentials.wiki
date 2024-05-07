@@ -14,8 +14,7 @@ This HOWTO will guide you through to with with the prototype of the API in Chrom
     1. Install the chrome dev build 
     https://play.google.com/store/apps/details?id=com.chrome.dev&hl=en_US&gl=US
     2. Open chrome and go to `chrome://flags`
-    3. Temporary ([bug](https://issues.chromium.org/u/1/issues/335686686)): Enable "Temporarily unexpire M125 flags" and hit "relaunch".
-    4. Search for `digital credentials` and enable that flag, and "relaunch".
+    4. Search for `digital credentials` and enable that flag, and hit "relaunch".
 
 # Testing the setup
 
