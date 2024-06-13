@@ -196,4 +196,5 @@ Tim: Yeah, that would simplify it.
 Lee: Could just copy how webauthn does it. Would be really cool if we could put it in the base credential request so that any credential could be serialized over hybrid.
 
 Marcos: Please file an issue
+
 Tim: Ok, I will. I worked with Matt on the WebAuthn one so it's top of mind
