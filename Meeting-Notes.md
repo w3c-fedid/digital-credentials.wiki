@@ -3,6 +3,7 @@
 - [[2024-06-03 Meeting Notes]]
 - [[2024-06-12 Meeting Notes]]
 - [[2024-06-21 Hybrid Meeting Notes]]
+- [[2024-06-26 Meeting Notes]]
 
 ## May 2024
 
