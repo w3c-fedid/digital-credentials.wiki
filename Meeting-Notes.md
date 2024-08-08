@@ -1,3 +1,7 @@
+## August 2024
+
+- [[2024-08-07 Meeting Notes]]
+
 ## July 2024
 
 - [[2024-07-15 Meeting Notes]]
