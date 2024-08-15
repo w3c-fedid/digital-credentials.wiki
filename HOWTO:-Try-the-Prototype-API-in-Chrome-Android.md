@@ -11,7 +11,7 @@ This HOWTO will guide you through to with with the prototype of the API in Chrom
     1. Note it is no longer necessary to enroll your Android device in the Google Play Services [Beta program](https://developers.google.com/android/guides/beta-program)
 
 2. Enable the Identity Credential API in Chrome
-    1. Install the chrome dev build 
+    1. Any current version of Chrome should work, but to stay up-to-date with weekly improvements you may want to install the chrome dev build: 
     https://play.google.com/store/apps/details?id=com.chrome.dev&hl=en_US&gl=US
     2. Open chrome and go to `chrome://flags`
     4. Search for `digital credentials` and enable that flag, and hit "relaunch".
