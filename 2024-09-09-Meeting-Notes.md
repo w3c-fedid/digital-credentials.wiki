@@ -1,32 +1,8 @@
 # 2024-09-09 (A Call)
 
-[***Last meeting’s notes***](https://github.com/WICG/digital-credentials/wiki/2024-09-04-Meeting-Notes)  
-[*All meeting notes*](https://github.com/WICG/identity-credential/wiki/Meeting-Notes)
-
-**📢 PSA: *NEW MEETING SERIES STARTS ON 2024-04-22***  
-Download [new calendar series](https://drive.google.com/file/d/15MOQmqSA8PHIv7mT86Md37XOuaCH7GUM/view?usp=sharing)
-
-Upcoming meeting schedule:
-
-* M 2024-09-09 (A)  
-* W 2024-09-18 (B)  
-* M 2024-09-23 (TPAC) \[14:00 PT\]
-
-Reminders:
-
-* WICG member: [https://www.w3.org/community/wicg/](https://www.w3.org/community/wicg/)  
-* W3C Code of Conduct: [https://www.w3.org/policies/code-of-conduct/20240318/](https://www.w3.org/policies/code-of-conduct/20240318/)
-* Please use the meeting’s Slack thread (see ["\#wicg-identity-cred"](https://w3ccommunity.slack.com/archives/C05UG0EJUDB) in W3C Community instance) for discussions instead of meeting chat
-
 Organizer: Tim Cappalli
 
 Scribe: Nick, Heather
-
-Meeting thread on Slack: [https://w3ccommunity.slack.com/archives/C05UG0EJUDB/p1724645632183439](https://w3ccommunity.slack.com/archives/C05UG0EJUDB/p1724645632183439)
-
-General links:
-
-* W3C Strategy: [joint work on rights-respecting digital credentials \#458](https://github.com/w3c/strategy/issues/458)
 
 ## Agenda
 
@@ -45,8 +21,6 @@ General links:
 
 ## Attendees
 
-Please add your name and affiliation
-
 * Tim Cappalli (Okta)  
 * Heather Flanagan (Spherical Cow Consulting)  
 * Joseph Heenan (Authlete/OIDF)  
@@ -56,7 +30,7 @@ Please add your name and affiliation
 * Brian Campbell (Presumed long distant relative to Lee but no affiliation with Google)
 * Mike Jones (independent)  
 * Benjamin VanderSloot (Mozilla)  
-* [Ted Thibodeau](https://github.com/TallTed/) (he/him) ([OpenLink Software](http://www.openlinksw.com/))
+* Ted Thibodeau (he/him) (OpenLink Software)
 * Ryan Galluzzo (NIST)  
 * Manu Sporny (Digital Bazaar)  
 * Hicham Lozi (Apple)  
@@ -67,10 +41,6 @@ Please add your name and affiliation
 * Loffie Jordaan (AAMVA)  
 * Andrew Regenscheid (NIST)  
 * Sebastien Bahloul (IDEMIA)
-
-## Queue
-
-* \< just use Google Meet hand raise, please \>
 
 ## Notes
 
@@ -175,7 +145,7 @@ Lee: It takes 15 minutes just to level-set; we need a breakout.
 
 Nick will draft a breakout session request.
 
-#### Triage of issues without owners: [https://github.com/WICG/digital-credentials/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee](https://github.com/WICG/digital-credentials/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee)
+### Triage of issues without owners: [https://github.com/WICG/digital-credentials/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee](https://github.com/WICG/digital-credentials/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee)
 
 Tim: As we talk about moving to a WG, we need to make sure every issue has an owner to help drive the conversations to a resolution.
 
