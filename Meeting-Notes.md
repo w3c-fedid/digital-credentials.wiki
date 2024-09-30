@@ -2,6 +2,7 @@
 - [[2024-09-04 Meeting Notes]]
 - [[2024-09-09 Meeting Notes]]
 - [[2024-09-18 Meeting Notes]]
+- [[2024-09-23 (TPAC) Meeting Notes]]
 
 ## August 2024
 - [[2024-08-07 Meeting Notes]]
