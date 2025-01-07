@@ -44,29 +44,29 @@ Scribe: Helen
 
 #### Discuss: Use a URN for protocol identifier instead of an unstructured string ([\#191](https://github.com/WICG/digital-credentials/issues/191))
 
-    * No predefined prefix  
-    * Want to be careful about introducing versions to not suggest incompatibility when future versions are backwards-compatible   
-    * Discussing working across specs with differing definitions for the same concept  
-      * There's precedent for referencing openid URNs outside their specs  
-    * Suggested URNs may be overly prescriptive  
-    * What is overly prescriptive about the suggested URNs?  
-      * Versioning is problematic in a URN like this, version number in a URN makes it difficult to communicate e.g. "v1.x support"  
-      * "Signed" vs "unsigned" is probably not so contentious as they're valid variants  
-    * Registry of these URNs should point to appropriate specs  
-    * Three important details for each party in this flow  
-      * Browser  
-      * Matcher  
-      * Wallet \+ variant  
+* No predefined prefix  
+* Want to be careful about introducing versions to not suggest incompatibility when future versions are backwards-compatible   
+* Discussing working across specs with differing definitions for the same concept  
+  * There's precedent for referencing openid URNs outside their specs  
+* Suggested URNs may be overly prescriptive  
+* What is overly prescriptive about the suggested URNs?  
+  * Versioning is problematic in a URN like this, version number in a URN makes it difficult to communicate e.g. "v1.x support"  
+  * "Signed" vs "unsigned" is probably not so contentious as they're valid variants  
+* Registry of these URNs should point to appropriate specs  
+* Three important details for each party in this flow  
+  * Browser  
+  * Matcher  
+  * Wallet \+ variant  
 
 #### PR: Add initial intro text ([\#193](https://github.com/WICG/digital-credentials/pull/193))
 
-    * Wallets may not have similar access to OS platform capabilities  
-    * Suggestion is to avoid use of "user agent" for wallets  
-    * Can we use the term "wallet"?  
-      * Trying to convey the "user agent" aspect of "users trust it, and expect it to work on its behalf"  
-    * Outstanding question: if we can find a better term to refer to wallets, is this PR otherwise in an okay spot?  
-      * Tricky to find a term that properly covers the split responsibility of browser \+ wallet as a singular "user agent"  
-    * Tim to pull out section about multiple user agents to get approval on the rest  
+* Wallets may not have similar access to OS platform capabilities  
+* Suggestion is to avoid use of "user agent" for wallets  
+* Can we use the term "wallet"?  
+  * Trying to convey the "user agent" aspect of "users trust it, and expect it to work on its behalf"  
+* Outstanding question: if we can find a better term to refer to wallets, is this PR otherwise in an okay spot?  
+  * Tricky to find a term that properly covers the split responsibility of browser \+ wallet as a singular "user agent"  
+* Tim to pull out section about multiple user agents to get approval on the rest  
 
 #### AOB
 
