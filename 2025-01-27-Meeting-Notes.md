@@ -49,6 +49,17 @@ Scribe: Nick Steele
 
 * No intros
 
+### Ecosystem & Updates
+
+* Simone to give update on the new charter
+  * Email went out to the advisory council regarding chartership
+  * In a waiting period
+
+* Tim: Checked with Paolo and OID4VP on the need for read out from the group
+  * Would like to mint a CGR as a placeholder around May, but not needed before then
+  * Simone: also chatted with Paolo & office, mentioned that we’ll inform them when presentation and issuance are more mature.
+
+
 ### PR & Issue Review
 
 #### [191](https://github.com/WICG/digital-credentials/issues/191#issuecomment-2608520825) : Use a URN for protocol identifier instead of an unstructured string
