@@ -1,3 +1,7 @@
+## February 2025
+
+- [[2025-02-19 Meeting Notes]]
+
 ## January 2025
 
 - [[2025-01-27 Meeting Notes]]
