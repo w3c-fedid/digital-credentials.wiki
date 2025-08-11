@@ -1,4 +1,6 @@
-# [Self-Review Questionnaire: Security and Privacy](https://w3ctag.github.io/security-questionnaire/)
+# Self-Review Questionnaire: Security and Privacy
+
+Based on questions from the W3C's TAG's [Security Questionnaire](https://w3ctag.github.io/security-questionnaire/). 
 
 > 01.  What information does this feature expose,
 >      and for what purposes?
