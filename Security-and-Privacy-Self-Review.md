@@ -84,7 +84,7 @@ No. The API is only available in Secure Contexts.
 
 ### 2.19. What happens when a document that uses your feature gets disconnected?
 
-The pending request is aborted with an `AbortError` DOMException. There is at most one to abort, since each top-level traversable has exactly one credential request coordinator holding a single active promise. The coordinator leaves its "requesting" state and the chooser is dismissed, so the user cannot keep interacting with a request whose document is gone. The rejection, like the step that would deliver a credential, is queued on the disconnected document's own global, so it runs only if that document becomes fully active again and never runs once the document is discarded. A response arriving after disconnection therefore cannot reach the document.
+The pending request is aborted with an `AbortError` DOMException. There is at most one to abort, since each top-level traversable has exactly one credential request coordinator holding a single active promise. The coordinator leaves its "requesting" state and the chooser is dismissed, so the user cannot keep interacting with a request whose document is gone. The rejection, like the step that would deliver a credential, is queued on the disconnected document's own global, so it runs only if that document becomes fully active again. A response arriving after disconnection therefore cannot reach the document.
 
 ### 2.20. Does your spec define when and how new kinds of errors should be raised?
 
