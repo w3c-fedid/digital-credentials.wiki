@@ -8,7 +8,7 @@ This Note adds no requirements to the spec. The Note follows the structure of th
 
 ## How to read the questions
 
-The headings in the ISO mdoc and OpenID4VP sections are the questionnaire's own questions. The Digital Credentials API has already answered them in [its self-review](https://github.com/w3c-fedid/digital-credentials/issues/232#issuecomment-4720034756).
+The ISO mdoc and OpenID4VP sections ask the same seventeen questions in the same order. The first five come from the questionnaire. The Digital Credentials API has already answered the questionnaire's questions in [its self-review](https://github.com/w3c-fedid/digital-credentials/wiki/Security-and-Privacy-Self-Review).
 
 This Note answers a questionnaire question only where the protocol changes the answer. Those questions are about:
 
@@ -18,11 +18,11 @@ This Note answers a questionnaire question only where the protocol changes the a
 - an origin sending data to the platform
 - whether the specification has Security Considerations and Privacy Considerations sections
 
-Some of the other questions, such as what information the feature exposes, may also depend on the protocol and the credential format. This Note does not answer that part.
+Some of the questionnaire's other questions, such as what information the feature exposes, may also depend on the protocol and the credential format. This Note does not answer that part.
 
-One more question depends on the protocol: what temporary identifiers do the features in this specification create or expose to the web? This Note has no answer to that question yet.
+One more questionnaire question depends on the protocol: what temporary identifiers do the features in this specification create or expose to the web? This Note has no answer to that question yet.
 
-The questionnaire's last question asks what the questionnaire should have asked. The extra questions under that last question are our answer. Each protocol answers them there, or under the questionnaire question each one matches.
+The last twelve questions are ours. The questionnaire does not ask them. They cover how a protocol works with the API and how the protocol came to be in the spec.
 
 Many of the questions ask whether a protocol "supports" something, and that word can mean two things. So each answer says which one it means:
 
@@ -33,28 +33,9 @@ Where both matter, the answer gives both.
 
 This Note leaves out OpenID4VCI, because the spec's table still lists its binding to this API as "Coming Soon" ([issue #410 in the OpenID4VCI repository, OID4VCI with Digital Credentials API](https://github.com/openid/OpenID4VCI/issues/410)).
 
-## Words used in this Note
-
-- **Verifier:** a website or app that asks the user for a credential.
-- **Wallet:** the app that holds credentials and shares them when the user agrees.
-- **Credential:** a digital document about a person, such as a driving license. The issuer creates and signs the credential.
-- **Issuer:** the organization that creates and signs a credential, such as a government office.
-- **Holder:** the person who keeps the credential in a wallet.
-- **Claim:** one fact in a credential, such as a birth date.
-- **Presentation:** sharing a credential, or some of its claims, with a verifier.
-- **Origin:** the part of a web address that names the website, such as https://example.com.
-- **Browser:** the program that runs the website and offers the API to the website.
-- **API:** the Digital Credentials API, the browser feature that a website calls to ask for a credential.
-- **Protocol:** the rules that a verifier and a wallet follow to talk to each other. OpenID4VP and ISO mdoc are protocols.
-- **Spec:** the Digital Credentials API specification, unless the text names another document.
-- **Encrypt:** lock data so that only the right party can read the data.
-- **Revocation:** the issuer cancels a credential before the credential expires.
-- **Selective disclosure:** sharing only some claims from a credential.
-- **Linking:** connecting two presentations to the same person.
-
 ## ISO mdoc
 
-This section covers ISO/IEC TS 18013-7:2025, whose Annex C defines the Digital Credentials API retrieval, and ISO/IEC 18013-5:2021. The headings are questions from the W3C Security and Privacy Self-Review Questionnaire, and the questions this Note adds.
+This section covers ISO/IEC TS 18013-7:2025, whose Annex C defines the Digital Credentials API retrieval, and ISO/IEC 18013-5:2021. The headings are the seventeen questions.
 
 ### Do features in your specification expose the minimum amount of information necessary to implement the intended functionality?
 
@@ -76,63 +57,61 @@ Yes. The website sends the request through the API, and the browser can read the
 
 ISO/IEC 18013-7 has a short clause on protocol considerations. The clause covers custom URI schemes. A URI is a web address. The clause covers a relay attack. The clause refers to the privacy recommendations in ISO/IEC 18013-5, Annex E. See ISO/IEC TS 18013-7:2025, the clause called "Protocol considerations".
 
-### What should this questionnaire have asked?
-
-These are the answers to the questions this Note adds.
-
-#### Does the protocol define the request and the response as objects the API can carry?
+### Does the protocol define the request and the response as objects the API can carry?
 
 Yes, ISO mdoc defines the request and the response as objects the API can carry. Annex C defines both objects. See ISO/IEC TS 18013-7:2025, Annex C, the parts called "Request" and "Response".
 
-#### Does the protocol bind the response to the origin the browser supplies?
+### Does the protocol bind the response to the origin the browser supplies?
 
 Yes, ISO mdoc always binds the response to the origin. The browser supplies the origin. The origin goes into the session transcript. The wallet stops if the wallet gets no origin. See ISO/IEC TS 18013-7:2025, Annex C, the part called "Session transcript".
 
-#### Does the protocol define validation rules for the request and the response? For the wallet, and for the browser?
+### Does the protocol define validation rules for the request and the response? For the wallet, and for the browser?
 
 ISO mdoc defines validation rules for the wallet. The protocol defines no rules for the browser. See ISO/IEC TS 18013-7:2025, Annex C, the parts called "Request", "Response" and "Session transcript". See [PR #520 (Specify protocol validation + enforce encryption)](https://github.com/w3c-fedid/digital-credentials/pull/520).
 
-#### Does the protocol encrypt the response?
+### Does the protocol encrypt the response?
 
 Yes, ISO mdoc always encrypts the response. The wallet encrypts every response with HPKE. HPKE, short for Hybrid Public Key Encryption, is a standard way to lock data. RFC 9180 defines HPKE. See ISO/IEC TS 18013-7:2025, Annex C, the part called "Encryption".
 
-#### Can the wallet identify the verifier beyond its origin?
+### Can the wallet identify the verifier beyond its origin?
 
 ISO mdoc has a way to identify the verifier beyond the origin. The protocol does not always identify the verifier. The method is reader authentication. ISO/IEC 18013-7 makes reader authentication optional. See ISO/IEC TS 18013-7:2025, the clause called "Security mechanisms support requirements". A wallet may require reader authentication before the wallet releases data. See ISO/IEC TS 18013-7:2025, the clause called "mDL data model".
 
-#### Can a presentation happen without contacting the issuer?
+### Can a presentation happen without contacting the issuer?
 
 ISO mdoc has a way to make a presentation without contacting the issuer. A presentation may still contact the issuer. Annex C uses device retrieval. Device retrieval needs no issuer contact. See ISO/IEC TS 18013-7:2025, Annex C, the part called "General". A verifier can also ask for server retrieval details as ordinary data elements. See ISO/IEC 18013-5, the clause called "Server retrieval information". ISO/IEC 18013-7 adds no requirements for server retrieval. See ISO/IEC TS 18013-7:2025, the clause called "Device retrieval data transmission technology". Server retrieval contacts the issuer. ISO/IEC 18013-5 recommends that the issuer not use the call to track usage. See ISO/IEC 18013-5, Annex E, the part called "Tracking mDL usage". [PR #520 (Specify protocol validation + enforce encryption)](https://github.com/w3c-fedid/digital-credentials/pull/520) would make the browser refuse a request for server retrieval details.
 
-#### How does the protocol handle revocation, and can a verifier check revocation without telling the issuer?
+### How does the protocol handle revocation, and can a verifier check revocation without telling the issuer?
 
 ISO mdoc leaves revocation out of scope. Freshness comes from validity periods. See ISO/IEC TS 18013-7:2025, the clause called "Security architecture". ISO/IEC 18013-5 recommends that any revocation method beyond validity periods keep past presentations unlinkable. See ISO/IEC 18013-5, Annex E, the part called "Anonymity and unlinkability", sub-part "Applicability".
 
-#### Which body standardizes the protocol, and what is its status?
+### Which body standardizes the protocol, and what is its status?
 
 ISO/IEC JTC 1/SC 17 standardizes ISO mdoc. The status is Technical Specification, second edition, 2025. See the title page and foreword of ISO/IEC TS 18013-7:2025 ("Second edition", "2025-05", "Joint Technical Committee ISO/IEC JTC 1", "Subcommittee SC 17").
 
-#### How can implementers and reviewers read the specification?
+### How can implementers and reviewers read the specification?
 
 ISO sells the specification. DIN Media offers a sponsored viewer. The viewer is read-only. "Access is read-only. Printing, copying, and downloading are not possible and are expressly prohibited." [issue #578 (Annex C being optional)](https://github.com/w3c-fedid/digital-credentials/issues/578). DIN Media reserves the right to stop the viewer at any time. "DIN Media reserves the right to discontinue the Viewer and the access to the Sponsored Standards at any time" [issue #578 (Annex C being optional)](https://github.com/w3c-fedid/digital-credentials/issues/578). A formal objection said the spec should not normatively reference a paid specification. To normatively reference a document means the spec depends on that document. "a normative reference to a fee-gated specification" [the W3C Council report](https://www.w3.org/2026/06/council-digital-credentials-report.html). The W3C Council overruled the objection. "to overrule the Formal Objection, allowing the normative reference to [ISO18013-7] to stand" [the W3C Council report](https://www.w3.org/2026/06/council-digital-credentials-report.html). The Council report is dated 19 June 2026. [the W3C Council report](https://www.w3.org/2026/06/council-digital-credentials-report.html).
 
-#### Which privacy and security reviews has the protocol had?
+### Which privacy and security reviews has the protocol had?
 
 No W3C Privacy Working Group or W3C Security Interest Group has reviewed ISO mdoc. On 15 October 2026 we searched [the W3C Privacy request list](https://github.com/w3cping/privacy-request) and [the W3C Security request list](https://github.com/w3c/security-request) for mdoc and for mobile driving licence. Neither list had a request to review ISO mdoc. (A search for another topic on the same lists did return results, so the search works.) The FedID Working Group's own review of the supported protocols is still open. See [PR #543 (Privacy Considerations: ecosystem note and per-protocol privacy review)](https://github.com/w3c-fedid/digital-credentials/pull/543).
 
-#### Who has committed to implement the protocol: browsers, wallets and verifiers?
+### Which browsers have committed to implement the protocol?
 
-The spec's pull request template asks for an implementation commitment from WebKit, Chromium and Gecko on each change. The template has the line "Implementation commitment:" and lists "WebKit (link to issue)", "Chromium (link to issue)" and "Gecko (link to issue)". See [the pull request template](https://github.com/w3c-fedid/digital-credentials/blob/main/.github/PULL_REQUEST_TEMPLATE.md).
+Safari and Chrome ship the API, and Firefox does not. [MDN's browser compatibility data for DigitalCredential](https://github.com/mdn/browser-compat-data/blob/main/api/DigitalCredential.json) lists the API from Safari 26 and Chrome 141, and lists no support in Firefox.
 
-#### Did the group record consensus to include the protocol?
+The spec requires every browser that supports the API to support ISO mdoc. The spec says: "A user agent MUST support all the presentation protocols listed in the table of supported presentation and issuance protocols." See [Protocols in the Digital Credentials API specification](https://w3c-fedid.github.io/digital-credentials/#protocols). [PR #454 (Require support for all presentation protocols)](https://github.com/w3c-fedid/digital-credentials/pull/454) added that rule, and the group merged it on 19 August 2026.
 
-The group's consensus is tentative, which means not final. At the TPAC session on 14 November 2025, a co-chair asked: "Do I hear a consensus on this topic?" The minutes list the co-chair as "Heather Flanagan (co-chair, Spherical Cow Consulting)" and say: "It is exciting to have a tentative conclusion." See [the minutes of the TPAC session on 14 November 2025](https://github.com/w3c-fedid/meetings/blob/main/2025/2025-11-14-DCAPI-TPAC-notes.md).
+WebKit lists ISO mdoc as "org-iso-mdoc" in its source file [DigitalCredentialPresentationProtocol.idl](https://github.com/WebKit/WebKit/blob/main/Source/WebCore/Modules/identity/DigitalCredentialPresentationProtocol.idl). WebKit tracks the work in [WebKit bug 268516 ([Meta] Implement Digital Credentials API)](https://bugs.webkit.org/show_bug.cgi?id=268516). WebKit's standards position is support: see [WebKit's standards position on the Digital Credentials API](https://github.com/WebKit/standards-positions/issues/332). Mozilla's standards position, set on 15 May 2024, is negative: see [Mozilla's standards position on Digital Credentials](https://github.com/mozilla/standards-positions/issues/1003).
 
-The topic was Option 7 in [issue #396 (Paths towards resolution on the registry \[TPAC\])](https://github.com/w3c-fedid/digital-credentials/issues/396). Option 7 says: "Drop registry from the spec" and "Normatively reference OpenID4VP 1.0 (signed, unsigned, multisigned), OpenID4VCI, and ISO 18013-7 Annex C in the spec". To normatively reference a document means the spec depends on that document. [PR #401 (Change from Registry to Protocols)](https://github.com/w3c-fedid/digital-credentials/pull/401) made the change, and the group merged it on 28 January 2026.
+### Did the group record consensus to include the protocol?
+
+Yes. [PR #401 (Change from Registry to Protocols)](https://github.com/w3c-fedid/digital-credentials/pull/401) added the supported protocols to the spec. Its description says: "Adds a new Supported Protocols section, with a table for details about each protocol". The group merged the pull request on 28 January 2026, and the group merges nothing without consensus.
 
 ## OpenID4VP (unsigned, signed, multisigned)
 
-This section covers OpenID4VP 1.0 and its appendix for the Digital Credentials API. The headings are questions from the W3C Security and Privacy Self-Review Questionnaire, and the questions this Note adds.
+This section covers OpenID4VP 1.0 and its appendix for the Digital Credentials API. The headings are the seventeen questions.
 
 ### Do features in your specification expose the minimum amount of information necessary to implement the intended functionality?
 
@@ -154,59 +133,57 @@ Yes. The website sends the request through the API, and the browser can read the
 
 Yes, the specification has both a [Security Considerations section](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#name-security-considerations) and a [Privacy Considerations section](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#name-privacy-considerations). The appendix for the Digital Credentials API adds a Security Considerations section. "The following security considerations from OpenID4VP apply" [Security Considerations in the Digital Credentials API appendix of OpenID4VP](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#name-security-considerations-2). The appendix also adds a Privacy Considerations section. "The following privacy considerations from OpenID4VP apply" [Privacy Considerations in the Digital Credentials API appendix of OpenID4VP](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#name-privacy-considerations-2).
 
-### What should this questionnaire have asked?
-
-These are the answers to the questions this Note adds.
-
-#### Does the protocol define the request and the response as objects the API can carry?
+### Does the protocol define the request and the response as objects the API can carry?
 
 Yes, OpenID4VP defines the request and the response as objects the API can carry. The protocol defines a request object. "The Verifier MAY send a request, as defined in Section 5, to the DC API." [the Request part of the Digital Credentials API appendix of OpenID4VP](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#name-request). The protocol defines a response object. "the response is an instance of the DigitalCredential interface" [the Response part of the Digital Credentials API appendix of OpenID4VP](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#name-response-2).
 
-#### Does the protocol bind the response to the origin the browser supplies?
+### Does the protocol bind the response to the origin the browser supplies?
 
 Yes, OpenID4VP always binds the response to the origin the browser supplies. "achieved by binding the response to the Origin it was received from" [the Response part of the Digital Credentials API appendix of OpenID4VP](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#name-response-2). The audience for the response is the origin. "The audience for the response (for example, the aud value in a Key Binding JWT) MUST be the Origin" [the Response part of the Digital Credentials API appendix of OpenID4VP](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#name-response-2).
 
-#### Does the protocol define validation rules for the request and the response? For the wallet, and for the browser?
+### Does the protocol define validation rules for the request and the response? For the wallet, and for the browser?
 
 OpenID4VP defines validation rules for the wallet, but the protocol defines none for the browser. The wallet must check the origin. "The Wallet MUST compare values in this parameter to the Origin to detect replay of the request from a malicious Verifier." [the Request part of the Digital Credentials API appendix of OpenID4VP](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#name-request). The wallet must ignore unknown parameters. "The Wallet MUST ignore any unrecognized parameters." [the Request part of the Digital Credentials API appendix of OpenID4VP](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#name-request). The Digital Credentials API appendix mentions the browser once, in the words "the Web PKI utilized by the browser", and gives the browser no rules. [Signed Request in the Digital Credentials API appendix of OpenID4VP](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#name-signed-request). See [PR #520 (Specify protocol validation + enforce encryption)](https://github.com/w3c-fedid/digital-credentials/pull/520).
 
-#### Does the protocol encrypt the response?
+### Does the protocol encrypt the response?
 
 OpenID4VP has a way to encrypt the response, but the protocol does not always do so. "Encrypting the Authorization Response can, for example, prevent personal data in the Authorization Response from leaking" [Encrypted Responses in OpenID4VP](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#name-encrypted-responses). The verifier chooses an encrypted or unencrypted response mode. "The value of the response_mode parameter MUST be dc_api when the response is not encrypted and dc_api.jwt when the response is encrypted" [the Request part of the Digital Credentials API appendix of OpenID4VP](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#name-request). See [issue #519 (Spec doesn’t enforce encrypted response requirement)](https://github.com/w3c-fedid/digital-credentials/issues/519).
 
-#### Can the wallet identify the verifier beyond its origin?
+### Can the wallet identify the verifier beyond its origin?
 
 Signed and multisigned OpenID4VP requests always identify the verifier through a trust framework. "The signed request allows the Wallet to authenticate the Verifier using one or more trust framework(s)" [Signed Request in the Digital Credentials API appendix of OpenID4VP](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#name-signed-request). The wallet checks more than the origin. "the Wallet can no longer rely only on the web origin of the Verifier" [Signed Request in the Digital Credentials API appendix of OpenID4VP](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#name-signed-request). Unsigned requests identify the verifier by origin only. "The client_id parameter MUST be omitted in unsigned requests" [the Request part of the Digital Credentials API appendix of OpenID4VP](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#name-request).
 
-#### Can a presentation happen without contacting the issuer?
+### Can a presentation happen without contacting the issuer?
 
 OpenID4VP has a way to make a presentation without contacting the issuer, but a presentation may still contact the issuer. A verifier policy can include revocation checks. "Perform the checks required by the Verifier's policy based on the set of trust requirements such as trust frameworks it belongs to (e.g., revocation checks)" [VP Token Validation in OpenID4VP](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#name-vp-token-validation). Trust checks that need online lookups can leak information. "Mechanisms that require online resolution can leak information that could be used to profile the usage of the Credentials." [Establishing Trust in the Issuers in OpenID4VP](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#name-establishing-trust-in-the-i).
 
-#### How does the protocol handle revocation, and can a verifier check revocation without telling the issuer?
+### How does the protocol handle revocation, and can a verifier check revocation without telling the issuer?
 
 OpenID4VP defines no revocation mechanism. We searched the whole OpenID4VP specification for the word revocation. The main text uses the word once, as an example of a check in the VP Token Validation part: "(e.g., revocation checks)". The specification describes no way to check revocation. [VP Token Validation in OpenID4VP](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#name-vp-token-validation).
 
-#### Which body standardizes the protocol, and what is its status?
+### Which body standardizes the protocol, and what is its status?
 
 The OpenID Foundation standardizes OpenID4VP. "Workgroup: OpenID Digital Credentials Protocols" [the OpenID4VP specification](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html). The status is Final, published 9 July 2025. "Status: Final" [the OpenID4VP specification](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html). "Published: 9 July 2025" [the OpenID4VP specification](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html).
 
-#### How can implementers and reviewers read the specification?
+### How can implementers and reviewers read the specification?
 
 OpenID4VP is free to read on the web. You can read the specification on the web for free. [the OpenID4VP specification](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html).
 
-#### Which privacy and security reviews has the protocol had?
+### Which privacy and security reviews has the protocol had?
 
 No W3C Privacy Working Group or W3C Security Interest Group has reviewed OpenID4VP. On 15 October 2026 we searched the W3C Privacy request list and the W3C Security request list for openid4vp. Neither list had a result. (A search for another topic on the same lists did return results, so the search works.) [the W3C Privacy request list](https://github.com/w3cping/privacy-request) and [the W3C Security request list](https://github.com/w3c/security-request). The FedID Working Group's own review of the supported protocols is still open. See [PR #543 (Privacy Considerations: ecosystem note and per-protocol privacy review)](https://github.com/w3c-fedid/digital-credentials/pull/543).
 
-#### Who has committed to implement the protocol: browsers, wallets and verifiers?
+### Which browsers have committed to implement the protocol?
 
-The spec's pull request template asks for an implementation commitment from WebKit, Chromium and Gecko on each change. The template has the line "Implementation commitment:" and lists "WebKit (link to issue)", "Chromium (link to issue)" and "Gecko (link to issue)". See [the pull request template](https://github.com/w3c-fedid/digital-credentials/blob/main/.github/PULL_REQUEST_TEMPLATE.md).
+Safari and Chrome ship the API, and Firefox does not. [MDN's browser compatibility data for DigitalCredential](https://github.com/mdn/browser-compat-data/blob/main/api/DigitalCredential.json) lists the API from Safari 26 and Chrome 141, and lists no support in Firefox.
 
-#### Did the group record consensus to include the protocol?
+The spec requires every browser that supports the API to support OpenID4VP. The spec says: "A user agent MUST support all the presentation protocols listed in the table of supported presentation and issuance protocols." See [Protocols in the Digital Credentials API specification](https://w3c-fedid.github.io/digital-credentials/#protocols). [PR #454 (Require support for all presentation protocols)](https://github.com/w3c-fedid/digital-credentials/pull/454) added that rule, and the group merged it on 19 August 2026.
 
-The group's consensus is tentative, which means not final. At the TPAC session on 14 November 2025, a co-chair asked: "Do I hear a consensus on this topic?" The minutes list the co-chair as "Heather Flanagan (co-chair, Spherical Cow Consulting)" and say: "It is exciting to have a tentative conclusion." See [the minutes of the TPAC session on 14 November 2025](https://github.com/w3c-fedid/meetings/blob/main/2025/2025-11-14-DCAPI-TPAC-notes.md).
+WebKit lists OpenID4VP as "openid4vp-v1-unsigned", "openid4vp-v1-signed" and "openid4vp-v1-multisigned" in its source file [DigitalCredentialPresentationProtocol.idl](https://github.com/WebKit/WebKit/blob/main/Source/WebCore/Modules/identity/DigitalCredentialPresentationProtocol.idl). WebKit tracks the work in [WebKit bug 268516 ([Meta] Implement Digital Credentials API)](https://bugs.webkit.org/show_bug.cgi?id=268516). WebKit's standards position is support: see [WebKit's standards position on the Digital Credentials API](https://github.com/WebKit/standards-positions/issues/332). Mozilla's standards position, set on 15 May 2024, is negative: see [Mozilla's standards position on Digital Credentials](https://github.com/mozilla/standards-positions/issues/1003).
 
-The topic was Option 7 in [issue #396 (Paths towards resolution on the registry \[TPAC\])](https://github.com/w3c-fedid/digital-credentials/issues/396). Option 7 says: "Drop registry from the spec" and "Normatively reference OpenID4VP 1.0 (signed, unsigned, multisigned), OpenID4VCI, and ISO 18013-7 Annex C in the spec". To normatively reference a document means the spec depends on that document. [PR #401 (Change from Registry to Protocols)](https://github.com/w3c-fedid/digital-credentials/pull/401) made the change, and the group merged it on 28 January 2026.
+### Did the group record consensus to include the protocol?
+
+Yes. [PR #401 (Change from Registry to Protocols)](https://github.com/w3c-fedid/digital-credentials/pull/401) added the supported protocols to the spec. Its description says: "Adds a new Supported Protocols section, with a table for details about each protocol". The group merged the pull request on 28 January 2026, and the group merges nothing without consensus.
 
 ## Open questions for the group
 
