@@ -1,12 +1,8 @@
 # Protocols in the Digital Credentials API: what we ask of them, and how the listed ones answer
 
-Proposed content for a Working Group Note, to close [issue #255 (Define concrete privacy and security requirements for the supported protocols)](https://github.com/w3c-fedid/digital-credentials/issues/255). A co-chair's summary of the 13 May 2026 call, posted on that issue, floated a Working Group Note. The Note would be one place to document what future protocols must go through to be included.
-
-Until January 2026, the spec had rules a protocol had to meet to get into the registry. [PR #401 (Change from Registry to Protocols)](https://github.com/w3c-fedid/digital-credentials/pull/401) replaced the registry with a fixed list and removed those rules. The spec now lists OpenID for Verifiable Presentations (OpenID4VP) and ISO mdoc. The spec's Privacy Considerations still say what the spec expects protocols to do. Nothing records how these two protocols measure up to those expectations, or links the expectations to the reasons for listing a protocol. At the W3C TPAC meeting in November 2025, Nick Doty said that writing down our reasons for including protocols "would be valuable". Nick Doty added: "Let's make them accurate." This Note does that.
-
-This Note adds no requirements to the spec. The Note follows the structure of the W3C [Self-Review Questionnaire: Security and Privacy](https://www.w3.org/TR/security-privacy-questionnaire/). The Note adds the questions the group asks when it chooses a protocol, and answers them for the protocols the spec lists today. A protocol that wants to join the spec can answer the same questions.
-
 ## Questions
+
+Questions we was when considering adding a protocol to the spec: 
 
 - Do features in your specification expose the minimum amount of information necessary to implement the intended functionality?
 - How do the features in your specification deal with sensitive information?
@@ -25,23 +21,6 @@ This Note adds no requirements to the spec. The Note follows the structure of th
 - Which privacy and security reviews has the protocol had?
 - Which browsers have committed to implement the protocol?
 - Did the group record consensus to include the protocol?
-
-## How to read the answers
-
-The first five questions come from the W3C Security and Privacy Self-Review Questionnaire. The Digital Credentials API has already answered the questionnaire's questions in [its self-review](https://github.com/w3c-fedid/digital-credentials/wiki/Security-and-Privacy-Self-Review). This Note answers a questionnaire question only where the protocol changes the answer.
-
-Some of the questionnaire's other questions, such as what information the feature exposes, may also depend on the protocol and the credential format. This Note does not answer that part. One more questionnaire question depends on the protocol: what temporary identifiers do the features in this specification create or expose to the web? This Note has no answer to that question yet.
-
-The last twelve questions are ours. The questionnaire does not ask them. They cover how a protocol works with the API and how the protocol came to be in the spec.
-
-Many of the questions ask whether a protocol "supports" something, and that word can mean two things. So each answer says which one it means:
-
-- **Has a way:** the protocol offers the property, but a verifier, wallet or issuer can choose not to use the property.
-- **Always:** the protocol guarantees the property on every exchange.
-
-Where both matter, the answer gives both.
-
-This Note leaves out OpenID4VCI, because the spec's table still lists its binding to this API as "Coming Soon" ([issue #410 in the OpenID4VCI repository, OID4VCI with Digital Credentials API](https://github.com/openid/OpenID4VCI/issues/410)).
 
 ## ISO mdoc
 
@@ -205,7 +184,3 @@ WebKit lists OpenID4VP as "openid4vp-v1-unsigned", "openid4vp-v1-signed" and "op
 
 Yes. [PR #401 (Change from Registry to Protocols)](https://github.com/w3c-fedid/digital-credentials/pull/401) added the supported protocols to the spec. Its description says: "Adds a new Supported Protocols section, with a table for details about each protocol". The group merged the pull request on 28 January 2026, and the group merges nothing without consensus.
 
-## Open questions for the group
-
-- **Response encryption:** should a protocol always encrypt the response, except when the response reports an error? The spec's Privacy Considerations already say protocols "are required to support and mandate encrypted responses", and OpenID4VP does not mandate them. [PR #520 (Specify protocol validation + enforce encryption)](https://github.com/w3c-fedid/digital-credentials/pull/520) would make the browser reject a request that does not ask for an encrypted response, and it lets an error response arrive unencrypted. [Issue #519 (Spec doesn’t enforce encrypted response requirement)](https://github.com/w3c-fedid/digital-credentials/issues/519) tracks the gap.
-- **Linking presentations:** is linking between a verifier and the issuer acceptable for the listed protocols? [Issue #279 (Linkability and issuer involvement as a protocol requirement)](https://github.com/w3c-fedid/digital-credentials/issues/279) tracks this.
