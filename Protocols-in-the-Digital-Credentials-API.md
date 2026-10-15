@@ -4,7 +4,7 @@ Proposed content for a Working Group Note, to close [issue #255 (Define concrete
 
 Until January 2026, the spec had rules a protocol had to meet to get into the registry. [PR #401 (Change from Registry to Protocols)](https://github.com/w3c-fedid/digital-credentials/pull/401) replaced the registry with a fixed list and removed those rules. The spec now lists OpenID for Verifiable Presentations (OpenID4VP) and ISO mdoc. The spec's Privacy Considerations still say what the spec expects protocols to do. Nothing records how these two protocols measure up to those expectations, or links the expectations to the reasons for listing a protocol. At the W3C TPAC meeting in November 2025, Nick Doty said that writing down our reasons for including protocols "would be valuable". Nick Doty added: "Let's make them accurate." This Note does that.
 
-This Note adds no requirements to the spec. The Note follows the structure of the W3C [Self-Review Questionnaire: Security and Privacy](https://www.w3.org/TR/security-privacy-questionnaire/). The Note adds the questions the group asks when it chooses a protocol, and answers them for the protocols the spec lists today. The Note also proposes a minimum bar for adding a new protocol. The bar is the list near the end, under "Proposed minimum bar for a new protocol".
+This Note adds no requirements to the spec. The Note follows the structure of the W3C [Self-Review Questionnaire: Security and Privacy](https://www.w3.org/TR/security-privacy-questionnaire/). The Note adds the questions the group asks when it chooses a protocol, and answers them for the protocols the spec lists today. A protocol that wants to join the spec can answer the same questions.
 
 ## How to read the questions
 
@@ -207,31 +207,6 @@ The spec's pull request template asks for an implementation commitment from WebK
 The group's consensus is tentative, which means not final. At the TPAC session on 14 November 2025, a co-chair asked: "Do I hear a consensus on this topic?" The minutes list the co-chair as "Heather Flanagan (co-chair, Spherical Cow Consulting)" and say: "It is exciting to have a tentative conclusion." See [the minutes of the TPAC session on 14 November 2025](https://github.com/w3c-fedid/meetings/blob/main/2025/2025-11-14-DCAPI-TPAC-notes.md).
 
 The topic was Option 7 in [issue #396 (Paths towards resolution on the registry \[TPAC\])](https://github.com/w3c-fedid/digital-credentials/issues/396). Option 7 says: "Drop registry from the spec" and "Normatively reference OpenID4VP 1.0 (signed, unsigned, multisigned), OpenID4VCI, and ISO 18013-7 Annex C in the spec". To normatively reference a document means the spec depends on that document. [PR #401 (Change from Registry to Protocols)](https://github.com/w3c-fedid/digital-credentials/pull/401) made the change, and the group merged it on 28 January 2026.
-
-## Why the spec lists these protocols
-
-Both protocols define the request and response the API carries. Both send requests the browser can read. Both bind the response to the origin the browser supplies. Both let a verifier ask for only the claims it needs. Both offer an encrypted response. Both can complete a presentation without contacting the issuer.
-
-At TPAC, the room reached a tentative conclusion to list these protocols in the spec (see the group consensus answer above). The Chrome representative gave these reasons for including them:
-
-- "the protocols I've listed have all put a lot of thought into their privacy and security properties"
-- "They all have WGs where I can engage to suggest improvements"
-- "if we don't include all these protocols, I believe we won't get adoption"
-
-Both protocols have gaps. OpenID4VP leaves response encryption to the verifier, and an unsigned OpenID4VP request identifies the verifier by origin only. Neither protocol stops linking between a verifier and the issuer, neither rules out contacting the issuer during a presentation, and neither defines how to check revocation. [PR #520 (Specify protocol validation + enforce encryption)](https://github.com/w3c-fedid/digital-credentials/pull/520) would stop the browser from passing an ISO mdoc request for server retrieval details to the wallet. Neither has had a review by the W3C Privacy Working Group or the W3C Security Interest Group.
-
-## Proposed minimum bar for a new protocol
-
-A protocol the group adds in future would meet this bar:
-
-- **Always:** the protocol defines the request and response as objects the API can carry, lets the browser read the request, and binds the response to the origin.
-- **Has a way:** the verifier can ask for only the claims it needs, the protocol can encrypt the response, and a presentation can complete without contacting the issuer. Whether encryption should become "always", except for error responses, is open in [issue #519 (Spec doesn’t enforce encrypted response requirement)](https://github.com/w3c-fedid/digital-credentials/issues/519) and [PR #520 (Specify protocol validation + enforce encryption)](https://github.com/w3c-fedid/digital-credentials/pull/520).
-- **Published:** a standards body publishes the protocol.
-- **Consensus:** the group records consensus to include the protocol.
-
-Both listed protocols meet this bar today. The group consensus for both is tentative, so the Consensus item holds only if the group counts that conclusion as recorded.
-
-The proposer would also answer every other question in writing before the group decides. That way, the group sees the gaps before adding the protocol, not after.
 
 ## Open questions for the group
 
