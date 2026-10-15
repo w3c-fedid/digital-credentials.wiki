@@ -65,51 +65,51 @@ This section covers ISO/IEC TS 18013-7:2025, whose Annex C defines the Digital C
 
 ### Do features in your specification expose the minimum amount of information necessary to implement the intended functionality?
 
-**Asking for only the claims needed:** Has a way: yes. The verifier requests data elements one by one, and 18013-5 tells verifiers to request only the data they need.
+Yes, ISO mdoc has a way of asking for only the claims needed. The verifier requests data elements one by one, and 18013-5 tells verifiers to request only the data they need.
 
 ### How do the features in your specification deal with sensitive information?
 
-**Informed consent:** Yes. 18013-5 lets the holder consent before or during the exchange, and each data element carries an intent-to-retain flag.
+Yes, ISO mdoc gives the wallet what it needs to ask the user for informed consent. 18013-5 lets the holder consent before or during the exchange, and each data element carries an intent-to-retain flag.
 
 ### Does data exposed by your specification carry related but distinct information that may not be obvious to users?
 
-**Linking presentations:** Across verifiers: has a way, if the issuer gives the wallet many copies of the credential and the wallet uses each copy only once. Always: no. Verifier with issuer: 18013-5 lists colluding verifiers and passive observers as threats, but not an issuer and a verifier working together. See [issue #279 (Linkability and issuer involvement as a protocol requirement)](https://github.com/w3c-fedid/digital-credentials/issues/279).
+ISO mdoc has a way of preventing linking across verifiers, but does not always do so. The way works if the issuer gives the wallet many copies of the credential and the wallet uses each copy only once. For linking between a verifier and the issuer, 18013-5 lists colluding verifiers and passive observers as threats, but not an issuer and a verifier working together. See [issue #279 (Linkability and issuer involvement as a protocol requirement)](https://github.com/w3c-fedid/digital-credentials/issues/279).
 
 ### Does this specification allow an origin to send data to the underlying platform?
 
-**Reading the request in the browser:** Yes. The request is CBOR (Concise Binary Object Representation), not encrypted.
+Yes, the browser can read an ISO mdoc request. The request is CBOR (Concise Binary Object Representation) and is not encrypted.
 
 ### Does this specification have both "Security Considerations" and "Privacy Considerations" sections?
 
-ISO/IEC 18013-7 has a short clause on protocol considerations. It covers custom URI schemes and a relay attack, and refers to the privacy recommendations in ISO/IEC 18013-5, Annex E.
+ISO/IEC 18013-7 has a short clause on protocol considerations. The clause covers custom URI schemes and a relay attack, and refers to the privacy recommendations in ISO/IEC 18013-5, Annex E.
 
 ### What should this questionnaire have asked?
 
 These are the answers to the questions this Note adds.
 
-**Request and response objects:** Yes. Annex C defines both.
+Yes, ISO mdoc defines the request and the response as objects the API can carry. Annex C defines both.
 
-**Binding the response to the origin:** Yes. The origin goes into the session transcript, and the wallet stops if it gets no origin.
+Yes, ISO mdoc always binds the response to the origin. The origin goes into the session transcript, and the wallet stops if it gets no origin.
 
-**Validation rules:** Rules for the wallet. None for the browser. See [PR #520 (Specify protocol validation + enforce encryption)](https://github.com/w3c-fedid/digital-credentials/pull/520).
+ISO mdoc defines validation rules for the wallet, but none for the browser. See [PR #520 (Specify protocol validation + enforce encryption)](https://github.com/w3c-fedid/digital-credentials/pull/520).
 
-**Response encryption:** Always: yes. The wallet encrypts every response with HPKE, the Hybrid Public Key Encryption of RFC 9180.
+Yes, ISO mdoc always encrypts the response. The wallet encrypts every response with HPKE, the Hybrid Public Key Encryption of RFC 9180.
 
-**Identifying the verifier:** Has a way: yes, reader authentication. Always: no. 18013-7 makes reader authentication optional, though a wallet may require reader authentication before releasing data.
+ISO mdoc has a way of identifying the verifier beyond its origin, but does not always do so. The way is reader authentication. 18013-7 makes reader authentication optional, though a wallet may require reader authentication before releasing data.
 
-**Presenting without contacting the issuer:** Has a way: yes. Annex C uses device retrieval, which needs no issuer contact. Always: no. A verifier can ask for server retrieval details as ordinary data elements, and 18013-7 adds no requirements for server retrieval. Server retrieval contacts the issuer. 18013-5 recommends that the issuer not use that call to track usage. [PR #520 (Specify protocol validation + enforce encryption)](https://github.com/w3c-fedid/digital-credentials/pull/520) would make the browser refuse a request for those details.
+ISO mdoc has a way of presenting without contacting the issuer, but a presentation may still contact the issuer. Annex C uses device retrieval, which needs no issuer contact. A verifier can also ask for server retrieval details as ordinary data elements, and 18013-7 adds no requirements for server retrieval. Server retrieval contacts the issuer. 18013-5 recommends that the issuer not use that call to track usage. [PR #520 (Specify protocol validation + enforce encryption)](https://github.com/w3c-fedid/digital-credentials/pull/520) would make the browser refuse a request for those details.
 
-**Revocation:** Out of scope. Freshness comes from validity periods. 18013-5 recommends that any revocation method beyond validity periods keep past presentations unlinkable.
+ISO mdoc leaves revocation out of scope. Freshness comes from validity periods. 18013-5 recommends that any revocation method beyond validity periods keep past presentations unlinkable.
 
-**Standards body and status:** ISO/IEC JTC 1/SC 17. Technical Specification, second edition, 2025.
+ISO/IEC JTC 1/SC 17 standardizes ISO mdoc. The status is Technical Specification, second edition, 2025.
 
-**Reading the specification:** ISO sells the specification. DIN Media offers a sponsored, read-only viewer, and says it can discontinue the viewer at any time. A formal objection said the spec should not normatively reference a paid specification, and the W3C Council overruled the objection (Council report, 19 June 2026). See [issue #578 (Annex C being optional)](https://github.com/w3c-fedid/digital-credentials/issues/578).
+ISO sells the specification. DIN Media offers a sponsored, read-only viewer, and says it can discontinue the viewer at any time. A formal objection said the spec should not normatively reference a paid specification, and the W3C Council overruled the objection (Council report, 19 June 2026). See [issue #578 (Annex C being optional)](https://github.com/w3c-fedid/digital-credentials/issues/578).
 
-**Privacy and security reviews:** No W3C Privacy WG or Security IG review. The FedID WG's own review is open as [PR #543 (Privacy Considerations: ecosystem note and per-protocol privacy review)](https://github.com/w3c-fedid/digital-credentials/pull/543).
+No W3C Privacy WG or Security IG has reviewed ISO mdoc. The FedID WG's own review is open as [PR #543 (Privacy Considerations: ecosystem note and per-protocol privacy review)](https://github.com/w3c-fedid/digital-credentials/pull/543).
 
-**Implementer commitments:** The spec's [pull request template](https://github.com/w3c-fedid/digital-credentials/blob/main/.github/PULL_REQUEST_TEMPLATE.md) asks for an implementation commitment from WebKit, Chromium and Gecko on each change.
+The spec's [pull request template](https://github.com/w3c-fedid/digital-credentials/blob/main/.github/PULL_REQUEST_TEMPLATE.md) asks for an implementation commitment from WebKit, Chromium and Gecko on each change.
 
-**Group consensus:** Tentative. At TPAC on 14 November 2025, a co-chair asked for consensus on Option 7 in [issue #396 (Paths towards resolution on the registry \[TPAC\])](https://github.com/w3c-fedid/digital-credentials/issues/396). Option 7 drops the registry and normatively references OpenID4VP 1.0, OpenID4VCI and ISO 18013-7 Annex C in the spec. The minutes call the result a "tentative conclusion". [PR #401 (Change from Registry to Protocols)](https://github.com/w3c-fedid/digital-credentials/pull/401) made the change.
+The group's consensus is tentative. At TPAC on 14 November 2025, a co-chair asked for consensus on Option 7 in [issue #396 (Paths towards resolution on the registry \[TPAC\])](https://github.com/w3c-fedid/digital-credentials/issues/396). Option 7 drops the registry and normatively references OpenID4VP 1.0, OpenID4VCI and ISO 18013-7 Annex C in the spec. The minutes call the result a "tentative conclusion". [PR #401 (Change from Registry to Protocols)](https://github.com/w3c-fedid/digital-credentials/pull/401) made the change.
 
 ## OpenID4VP (unsigned, signed, multisigned)
 
@@ -117,19 +117,19 @@ This section covers OpenID4VP 1.0 and its appendix for the Digital Credentials A
 
 ### Do features in your specification expose the minimum amount of information necessary to implement the intended functionality?
 
-**Asking for only the claims needed:** Has a way: yes, through DCQL, its query language, if the credential format supports selective disclosure.
+Yes, OpenID4VP has a way of asking for only the claims needed. The verifier uses DCQL, its query language, and this works if the credential format supports selective disclosure.
 
 ### How do the features in your specification deal with sensitive information?
 
-**Informed consent:** Yes. Wallets should get informed consent, and requests can carry purpose and verifier information.
+Yes, OpenID4VP gives the wallet what it needs to ask the user for informed consent. Wallets should get informed consent, and requests can carry purpose and verifier information.
 
 ### Does data exposed by your specification carry related but distinct information that may not be obvious to users?
 
-**Linking presentations:** Across verifiers: has a way, if the issuer gives the wallet many copies of the credential and the wallet uses each copy only once. Always: no. Verifier with issuer: not addressed. See [issue #279 (Linkability and issuer involvement as a protocol requirement)](https://github.com/w3c-fedid/digital-credentials/issues/279).
+OpenID4VP has a way of preventing linking across verifiers, but does not always do so. The way works if the issuer gives the wallet many copies of the credential and the wallet uses each copy only once. OpenID4VP does not address linking between a verifier and the issuer. See [issue #279 (Linkability and issuer involvement as a protocol requirement)](https://github.com/w3c-fedid/digital-credentials/issues/279).
 
 ### Does this specification allow an origin to send data to the underlying platform?
 
-**Reading the request in the browser:** Yes. The appendix for the Digital Credentials API defines two forms of request: plain JSON, and a signed JWS, a JSON Web Signature. The appendix does not mention encrypting the request. The only encrypted request OpenID4VP describes is one fetched through `request_uri`, and the API does not support `request_uri`.
+Yes, the browser can read an OpenID4VP request. The appendix for the Digital Credentials API defines two forms of request: plain JSON, and a signed JWS, a JSON Web Signature. The appendix does not mention encrypting the request. The only encrypted request OpenID4VP describes is one fetched through `request_uri`, and the API does not support `request_uri`.
 
 ### Does this specification have both "Security Considerations" and "Privacy Considerations" sections?
 
@@ -139,29 +139,29 @@ Yes. OpenID4VP has a Security Considerations section and a Privacy Consideration
 
 These are the answers to the questions this Note adds.
 
-**Request and response objects:** Yes.
+Yes, OpenID4VP defines the request and the response as objects the API can carry.
 
-**Binding the response to the origin:** Yes. The response's audience is the origin.
+Yes, OpenID4VP always binds the response to the origin. The response's audience is the origin.
 
-**Validation rules:** Rules for the wallet. None for the browser. See [PR #520 (Specify protocol validation + enforce encryption)](https://github.com/w3c-fedid/digital-credentials/pull/520).
+OpenID4VP defines validation rules for the wallet, but none for the browser. See [PR #520 (Specify protocol validation + enforce encryption)](https://github.com/w3c-fedid/digital-credentials/pull/520).
 
-**Response encryption:** Has a way: yes. Always: no. The verifier chooses an encrypted or unencrypted response mode. See [issue #519 (Spec doesn’t enforce encrypted response requirement)](https://github.com/w3c-fedid/digital-credentials/issues/519).
+OpenID4VP has a way of encrypting the response, but does not always do so. The verifier chooses an encrypted or unencrypted response mode. See [issue #519 (Spec doesn’t enforce encrypted response requirement)](https://github.com/w3c-fedid/digital-credentials/issues/519).
 
-**Identifying the verifier:** Unsigned: no, the origin only. Signed and multisigned: always, through a trust framework.
+Signed and multisigned OpenID4VP requests always identify the verifier through a trust framework. Unsigned requests identify the verifier by origin only.
 
-**Presenting without contacting the issuer:** Has a way: yes. Always: no. A verifier's policy can include revocation checks, and trust checks that need online lookups can leak information.
+OpenID4VP has a way of presenting without contacting the issuer, but a presentation may still contact the issuer. A verifier's policy can include revocation checks, and trust checks that need online lookups can leak information.
 
-**Revocation:** The protocol defines no revocation mechanism.
+OpenID4VP defines no revocation mechanism.
 
-**Standards body and status:** OpenID Foundation. Final, 9 July 2025.
+The OpenID Foundation standardizes OpenID4VP. The status is Final, published 9 July 2025.
 
-**Reading the specification:** Free on the web.
+OpenID4VP is free to read on the web.
 
-**Privacy and security reviews:** No W3C Privacy WG or Security IG review. The FedID WG's own review is open as [PR #543 (Privacy Considerations: ecosystem note and per-protocol privacy review)](https://github.com/w3c-fedid/digital-credentials/pull/543).
+No W3C Privacy WG or Security IG has reviewed OpenID4VP. The FedID WG's own review is open as [PR #543 (Privacy Considerations: ecosystem note and per-protocol privacy review)](https://github.com/w3c-fedid/digital-credentials/pull/543).
 
-**Implementer commitments:** The spec's [pull request template](https://github.com/w3c-fedid/digital-credentials/blob/main/.github/PULL_REQUEST_TEMPLATE.md) asks for an implementation commitment from WebKit, Chromium and Gecko on each change.
+The spec's [pull request template](https://github.com/w3c-fedid/digital-credentials/blob/main/.github/PULL_REQUEST_TEMPLATE.md) asks for an implementation commitment from WebKit, Chromium and Gecko on each change.
 
-**Group consensus:** Tentative. At TPAC on 14 November 2025, a co-chair asked for consensus on Option 7 in [issue #396 (Paths towards resolution on the registry \[TPAC\])](https://github.com/w3c-fedid/digital-credentials/issues/396). Option 7 drops the registry and normatively references OpenID4VP 1.0, OpenID4VCI and ISO 18013-7 Annex C in the spec. The minutes call the result a "tentative conclusion". [PR #401 (Change from Registry to Protocols)](https://github.com/w3c-fedid/digital-credentials/pull/401) made the change.
+The group's consensus is tentative. At TPAC on 14 November 2025, a co-chair asked for consensus on Option 7 in [issue #396 (Paths towards resolution on the registry \[TPAC\])](https://github.com/w3c-fedid/digital-credentials/issues/396). Option 7 drops the registry and normatively references OpenID4VP 1.0, OpenID4VCI and ISO 18013-7 Annex C in the spec. The minutes call the result a "tentative conclusion". [PR #401 (Change from Registry to Protocols)](https://github.com/w3c-fedid/digital-credentials/pull/401) made the change.
 
 ## Why the spec lists these protocols
 
