@@ -2,7 +2,7 @@
 
 ## Questions
 
-Questions we was when considering adding a protocol to the spec: 
+Questions we ask when considering adding a protocol to the spec:
 
 - Do features in your specification expose the minimum amount of information necessary to implement the intended functionality?
 - How do the features in your specification deal with sensitive information?
